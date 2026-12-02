@@ -196,15 +196,13 @@ download_tf_ecosystem() {
   RELEASE_BRANCH=$(echo "${TF_VERSION}" | sed -e 's/\([0-9]\+\.[0-9]\+\)\.[0-9]\+.*/\1/')
   git checkout r${RELEASE_BRANCH}
 
-  # Copy the TensorFlow Hadoop source
+  # Copy the TensorFlow Hadoop source and keep this release’s reviewed POM.
   cp -r "${ECOSYSTEM_DIR}/ecosystem/hadoop/src" "${HADOOP_DIR}"
-  cp "${ECOSYSTEM_DIR}/ecosystem/hadoop/pom.xml" "${HADOOP_DIR}"
   cd "${HADOOP_DIR}"
   update_version_in_pom
 
   # Copy the TensorFlow Spark connector source
   cp -r "${ECOSYSTEM_DIR}/ecosystem/spark/spark-tensorflow-connector/src" "${SPARK_DIR}"
-  cp "${ECOSYSTEM_DIR}/ecosystem/spark/spark-tensorflow-connector/pom.xml" "${SPARK_DIR}"
   cd "${SPARK_DIR}"
   update_version_in_pom
 
